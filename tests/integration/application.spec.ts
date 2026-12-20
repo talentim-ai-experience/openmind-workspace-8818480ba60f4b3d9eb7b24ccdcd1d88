@@ -105,6 +105,15 @@ afterAll(async () => {
   for (const app of APPS.reverse()) await app.close();
   await db?.destroy();
 });
+it('returns feedback readiness from GET /api/feedback/status', async () => {
+  const response = await fetch(bff + '/feedback/status');
+
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({
+    status: 'ok',
+    subsystem: 'feedback',
+  });
+});
 it('rejects anonymous chat, internal calls and forged actor fields', async () => {
   expect(
     (

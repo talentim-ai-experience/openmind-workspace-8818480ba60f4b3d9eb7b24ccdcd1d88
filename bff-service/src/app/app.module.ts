@@ -16,6 +16,7 @@ import { BrowserOriginGuard } from './auth/browser-origin.guard';
 import { MainApiProxyController } from './proxy/main-api-proxy.controller';
 import { ChatController } from './chat/chat.controller';
 import { ChatService } from './chat/chat.service';
+import { FeedbackController } from './feedback/feedback.controller';
 @Module({
   imports: [
     TypeOrmModule.forRootAsync({
@@ -38,6 +39,7 @@ import { ChatService } from './chat/chat.service';
     BffAuthController,
     MainApiProxyController,
     ChatController,
+    FeedbackController,
   ],
   providers: [
     BrowserOriginGuard,
