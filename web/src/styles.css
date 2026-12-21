@@ -359,6 +359,22 @@ button svg {
   padding: 4px 8px;
   max-width: 100%;
 }
+.message-feedback {
+  display: flex;
+  gap: 4px;
+  margin-block-start: 8px;
+}
+.message-feedback .om-button {
+  color: var(--muted);
+}
+.message-feedback .om-button:hover,
+.message-feedback .om-button[aria-pressed='true'] {
+  background: var(--user);
+  color: var(--ink);
+}
+.message-feedback .om-button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
 .agent-attribution-chip {
   display: inline-block;
   max-width: 100%;

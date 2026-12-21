@@ -37,6 +37,8 @@ BFF's nullable session endpoint clears invalid cookies and returns a signed-out 
 
 The chat consists of an isolated conversation hook, a composer with focus restoration, a shared safe Markdown message renderer and a thinking indicator. The frontend keeps committed messages, the pending turn and request state only in memory. Mutation state has zero retention after unmount; pagehide clears chat and aborts the browser request. Requests contain alternating user/assistant context with no conversation identifier. The agent responds with text; no streaming, files, tools or external execution occurs. A single configured LLM API key selects its provider automatically; if both keys exist, backend configuration must select the provider. The configured model must match that provider.
 
+Response reactions are held in React memory for each assistant message and clear with that message.
+
 BFF validates and authenticates each request, then sends verified user ID and transient context to the agent service. The agent has no database connection or content store. LLM adapters preserve an internal JSON response contract and return only the `answer` to the browser. Token usage is available in the provider result but no content or identity is emitted to telemetry. OpenAI requests set `store:false`; provider-side retention remains governed by each operator's provider agreement.
 
 Input is limited to 24 messages, 8,000 characters per message and 16,000 UTF-8 bytes of serialized context, conservatively bounding token input including non-Latin scripts. Output is limited to 2,048 tokens and 8,000 characters. Provider calls allow one retry with bounded backoff and a 20-second timeout per attempt; the agent admits at most eight concurrent calls per process.

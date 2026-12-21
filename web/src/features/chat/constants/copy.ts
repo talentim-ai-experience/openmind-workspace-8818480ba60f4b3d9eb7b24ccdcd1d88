@@ -17,4 +17,6 @@ export const CHAT_COPY = {
   theme: 'Switch color theme',
   you: 'You',
   assistant: 'OpenMind',
+  helpfulResponse: 'Helpful response',
+  unhelpfulResponse: 'Unhelpful response',
 } as const;

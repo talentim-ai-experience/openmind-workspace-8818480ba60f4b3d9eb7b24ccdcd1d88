@@ -37,6 +37,28 @@ test('keeps context in memory and clears it on refresh without losing the sessio
   await expect(
     page.getByText('A fresh perspective, one step at a time.'),
   ).toBeVisible();
+  const helpful = page.getByRole('button', {
+    name: 'Helpful response',
+    exact: true,
+  });
+  const unhelpful = page.getByRole('button', {
+    name: 'Unhelpful response',
+    exact: true,
+  });
+  await expect(helpful).toHaveAttribute('aria-pressed', 'false');
+  await expect(unhelpful).toHaveAttribute('aria-pressed', 'false');
+  await composer.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(unhelpful).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(helpful).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(helpful).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Tab');
+  await expect(unhelpful).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(helpful).toHaveAttribute('aria-pressed', 'false');
+  await expect(unhelpful).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('textbox').fill('What should I consider next?');
   await page.getByRole('textbox').press('Enter');
   await expect.poll(() => turns.length).toBe(2);
@@ -53,6 +75,8 @@ test('keeps context in memory and clears it on refresh without losing the sessio
     page.getByRole('heading', { name: 'Make room for a new perspective.' }),
   ).toBeVisible();
   await expect(page.getByText('Help me think this through')).toHaveCount(0);
+  await expect(helpful).toHaveCount(0);
+  await expect(unhelpful).toHaveCount(0);
   await expect(page.getByLabel('Your account')).toBeVisible();
   await expect(page.locator('body')).toHaveJSProperty(
     'scrollWidth',

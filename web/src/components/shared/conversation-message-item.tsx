@@ -1,10 +1,9 @@
 import { RichTextContent } from '../system';
-import type { ConversationMessage } from './conversation-message.types';
+import type { ConversationMessageItemProps } from './conversation-message.types';
 export function ConversationMessageItem({
   message,
-}: {
-  message: ConversationMessage;
-}) {
+  actions,
+}: ConversationMessageItemProps) {
   const content =
     message.role === 'assistant' ? (
       <RichTextContent content={message.text} dir="auto" />
@@ -14,6 +13,7 @@ export function ConversationMessageItem({
   return (
     <article className={`message message-${message.role}`} dir="auto">
       {content}
+      {actions}
     </article>
   );
 }

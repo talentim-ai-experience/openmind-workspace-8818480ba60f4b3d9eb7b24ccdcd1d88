@@ -1,14 +1,11 @@
 import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
-import type { ConversationMessage } from './conversation-message.types';
+import type { ConversationMessageListProps } from './conversation-message.types';
 import { ConversationMessageItem } from './conversation-message-item';
 export function ConversationMessageList({
   messages,
   pending,
-}: {
-  messages: ConversationMessage[];
-  pending?: ReactNode;
-}) {
+  renderMessageActions,
+}: ConversationMessageListProps) {
   const endRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const nearBottom = useRef(true);
@@ -41,7 +38,11 @@ export function ConversationMessageList({
         aria-relevant="additions"
       >
         {messages.map((message) => (
-          <ConversationMessageItem key={message.id} message={message} />
+          <ConversationMessageItem
+            key={message.id}
+            message={message}
+            actions={renderMessageActions?.(message)}
+          />
         ))}
         {pending}
         <div ref={endRef} />
