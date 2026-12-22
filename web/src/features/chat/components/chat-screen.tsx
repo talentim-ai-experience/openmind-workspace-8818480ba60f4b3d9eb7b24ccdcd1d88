@@ -8,10 +8,26 @@ import { ConversationComposer } from './conversation-composer';
 import { ResponseFeedback } from './response-feedback';
 import { ThinkingIndicator } from './thinking-indicator';
 import { Welcome } from './welcome';
+import { useState } from 'react';
 export function ChatScreen() {
-  const chat = useConversation();
   const theme = useTheme();
+  const [isConfirmingClear, setIsConfirmingClear] = useState(false);
+  const chat = useConversation();
   const empty = chat.messages.length === 0;
+  const handleClear = () => {
+    if (chat.messages.length > 0) {
+      setIsConfirmingClear(true);
+    }
+  };
+
+  const confirmClear = () => {
+    chat.clear();
+    setIsConfirmingClear(false);
+  };
+
+  const cancelClear = () => {
+    setIsConfirmingClear(false);
+  };
   const content = empty ? (
     <Welcome />
   ) : (
@@ -26,10 +42,19 @@ export function ChatScreen() {
   return (
     <main className="chat-screen" data-theme={theme.dark ? 'dark' : 'light'}>
       <ChatHeader
-        onClear={chat.clear}
+        onClear={handleClear}
         canClear={!empty && !chat.isPending}
         theme={theme}
       />
+      {isConfirmingClear && (
+        <div role="alertdialog" aria-modal="true">
+          <p>Are you sure you want to clear this conversation?</p>
+          <Button onClick={confirmClear}>Confirm</Button>
+          <Button variant="ghost" onClick={cancelClear}>
+            Cancel
+          </Button>
+        </div>
+      )}
       <section className={`chat-main ${empty ? 'chat-empty' : ''}`}>
         {content}
         <div className="composer-region">
