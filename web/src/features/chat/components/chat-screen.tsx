@@ -9,9 +9,11 @@ import { ResponseFeedback } from './response-feedback';
 import { ThinkingIndicator } from './thinking-indicator';
 import { Welcome } from './welcome';
 import { useState } from 'react';
+import { useArchiveThreadDialog } from '../../../components/shared/use-archive-thread-dialog';
 export function ChatScreen() {
   const theme = useTheme();
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
+  const dialogRef = useArchiveThreadDialog(isConfirmingClear);
   const chat = useConversation();
   const empty = chat.messages.length === 0;
   const handleClear = () => {
@@ -21,6 +23,10 @@ export function ChatScreen() {
   };
 
   const confirmClear = () => {
+    if (chat.isPending) {
+      return;
+    }
+
     chat.clear();
     setIsConfirmingClear(false);
   };
@@ -47,14 +53,37 @@ export function ChatScreen() {
         theme={theme}
       />
       {isConfirmingClear && (
-        <div role="alertdialog" aria-modal="true">
-          <p>Are you sure you want to clear this conversation?</p>
-          <Button onClick={confirmClear}>Confirm</Button>
-          <Button variant="ghost" onClick={cancelClear}>
+        <dialog
+          role="alertdialog"
+          ref={dialogRef}
+          aria-labelledby="clear-dialog-title"
+          aria-describedby="clear-dialog-description"
+          onCancel={(event) => {
+            event.preventDefault();
+            if (!chat.isPending) cancelClear();
+          }}
+          className="m-auto rounded-xl p-6 shadow-xl"
+        >
+          <h2 id="clear-dialog-title">Clear conversation</h2>
+
+          <p id="clear-dialog-description">
+            Are you sure you want to clear this conversation?
+          </p>
+
+          <Button onClick={confirmClear} disabled={chat.isPending}>
+            Confirm
+          </Button>
+
+          <Button
+            variant="ghost"
+            onClick={cancelClear}
+            disabled={chat.isPending}
+          >
             Cancel
           </Button>
-        </div>
+        </dialog>
       )}
+
       <section className={`chat-main ${empty ? 'chat-empty' : ''}`}>
         {content}
         <div className="composer-region">
