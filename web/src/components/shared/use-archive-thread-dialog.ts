@@ -5,22 +5,15 @@ export function useArchiveThreadDialog(isOpen: boolean) {
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!isOpen || !dialog) return;
-
-    const opener = document.activeElement;
-
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
+    if (!isOpen || !dialog || typeof dialog.showModal !== 'function') {
+      return;
     }
 
+    const opener = document.activeElement;
+    dialog.showModal();
+
     return () => {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
+      dialog.close();
 
       if (opener instanceof HTMLElement && opener.isConnected) {
         opener.focus();

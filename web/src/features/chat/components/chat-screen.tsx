@@ -60,7 +60,7 @@ export function ChatScreen() {
           aria-describedby="clear-dialog-description"
           onCancel={(event) => {
             event.preventDefault();
-            if (!chat.isPending) cancelClear();
+            cancelClear();
           }}
           className="m-auto rounded-xl p-6 shadow-xl"
         >
@@ -74,11 +74,7 @@ export function ChatScreen() {
             {COPY.confirm}
           </Button>
 
-          <Button
-            variant="ghost"
-            onClick={cancelClear}
-            disabled={chat.isPending}
-          >
+          <Button variant="ghost" onClick={cancelClear}>
             {COPY.cancel}
           </Button>
         </dialog>
