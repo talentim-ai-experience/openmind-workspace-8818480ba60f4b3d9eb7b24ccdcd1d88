@@ -81,7 +81,6 @@ export function ChatScreen() {
           >
             {COPY.cancel}
           </Button>
-
         </dialog>
       )}
 
