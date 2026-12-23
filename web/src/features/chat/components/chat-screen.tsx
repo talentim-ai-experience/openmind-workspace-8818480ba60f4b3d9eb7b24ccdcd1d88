@@ -64,14 +64,14 @@ export function ChatScreen() {
           }}
           className="m-auto rounded-xl p-6 shadow-xl"
         >
-          <h2 id="clear-dialog-title">Clear conversation</h2>
+          <h2 id="clear-dialog-title">{COPY.clearConfirmationTitle}</h2>
 
           <p id="clear-dialog-description">
-            Are you sure you want to clear this conversation?
+            {COPY.clearConfirmationDescription}
           </p>
 
           <Button onClick={confirmClear} disabled={chat.isPending}>
-            Confirm
+            {COPY.confirm}
           </Button>
 
           <Button
@@ -79,8 +79,9 @@ export function ChatScreen() {
             onClick={cancelClear}
             disabled={chat.isPending}
           >
-            Cancel
+            {COPY.cancel}
           </Button>
+
         </dialog>
       )}
 
