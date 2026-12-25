@@ -9,10 +9,10 @@ describe('transient context boundary', () => {
       { role: 'assistant' as const, content: 'Hello' },
       { role: 'user' as const, content: 'Explain' },
     ];
+    const dto = plainToInstance(ChatDto, { messages });
+    const errors = await validate(dto, { whitelist: true });
 
-    expect(await validate(plainToInstance(ChatDto, { messages }))).toHaveLength(
-      0,
-    );
+    expect(errors).toHaveLength(0);
     expect(() => validateContext(messages)).not.toThrow();
   });
 
@@ -42,6 +42,7 @@ describe('transient context boundary', () => {
       '',
       '## Available options',
       '- Option A: lower cost',
+      '  - Nested consideration: implementation effort',
       '- Option B: better performance',
       '',
       '## Comparison',
@@ -119,4 +120,18 @@ describe('transient context boundary', () => {
 
     expect(errors[0].constraints).toHaveProperty('minLength');
   });
+
+  it.each(['   ', '\t', '\n', ' \t\n '])(
+    'rejects whitespace-only MessageDto content',
+    async (content) => {
+      const message = plainToInstance(MessageDto, {
+        role: 'user',
+        content,
+      });
+
+      const errors = await validate(message);
+
+      expect(errors[0].constraints).toHaveProperty('matches');
+    },
+  );
 });
