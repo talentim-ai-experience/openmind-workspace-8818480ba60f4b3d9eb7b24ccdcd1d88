@@ -24,6 +24,23 @@ describe('RichTextContent', () => {
     expect(container.textContent).toBe('');
   });
 
+  it('renders level-three Markdown subheadings with inline formatting', () => {
+    render(
+      <RichTextContent
+        content={'### Subheading with **bold**'}
+      />,
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: 'Subheading with bold',
+      }),
+    ).toBeTruthy();
+
+    expect(screen.getByText('bold').tagName).toBe('STRONG');
+  });
+
   it('scopes authored Hebrew content and uses logical list indentation', () => {
     const { container } = render(
       <RichTextContent content={'- פריט'} dir="rtl" lang="he" />,
