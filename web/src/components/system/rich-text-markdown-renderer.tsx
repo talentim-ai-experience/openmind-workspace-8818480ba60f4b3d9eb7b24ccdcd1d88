@@ -17,6 +17,14 @@ export function MarkdownBlockView({ block }: { block: MarkdownBlock }) {
           {renderInlineMarkdown(block.text)}
         </h2>
       );
+
+    case 'subheading':
+      return (
+        <h3 className="text-lg font-semibold text-[#111827]">
+          {renderInlineMarkdown(block.text)}
+        </h3>
+      );
+
     case 'orderedList':
       return (
         <ol className="list-decimal space-y-2">

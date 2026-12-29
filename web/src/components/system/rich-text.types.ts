@@ -2,6 +2,7 @@ export type MarkdownBlock =
   | { type: 'code'; text: string }
   | { type: 'heading'; text: string }
   | { type: 'orderedList'; items: string[] }
+  | { type: 'subheading'; text: string }
   | { type: 'paragraph'; text: string }
   | { type: 'quote'; text: string }
   | { type: 'unorderedList'; items: string[] };
