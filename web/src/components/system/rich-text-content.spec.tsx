@@ -25,11 +25,7 @@ describe('RichTextContent', () => {
   });
 
   it('renders level-three Markdown subheadings with inline formatting', () => {
-    render(
-      <RichTextContent
-        content={'### Subheading with **bold**'}
-      />,
-    );
+    render(<RichTextContent content={'### Subheading with **bold**'} />);
 
     expect(
       screen.getByRole('heading', {

@@ -1,4 +1,3 @@
-
 import type { MarkdownBlock } from './rich-text.types';
 
 export function parseMarkdownBlocks(
